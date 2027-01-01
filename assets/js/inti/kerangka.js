@@ -64,7 +64,7 @@ function sembunyikan(data) {
 export function mulai(halaman, tampil) {
   segarkanTema();
   const utama = q('utama');
-  const merek = tautan('Mihonk', 'index.html', { className: 'logo' });
+  const merek = el('span', { className: 'logo' });
   document.body.prepend(el('header', { className: 'atas' }, merek, el('nav', { ariaLabel: 'Menu utama' }, ...menu(halaman))));
   document.body.append(el('nav', { className: 'bawah', ariaLabel: 'Menu bawah' }, ...menu(halaman)), kaki());
   const header = document.querySelector('.atas');
