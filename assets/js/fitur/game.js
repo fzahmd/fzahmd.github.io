@@ -1,5 +1,5 @@
 import { q, simpan } from '../inti/dom.js';
-import { awal, langkah } from './game-logika.js';
+import { awal, langkah, arahOtomatis } from './game-logika.js';
 
 const SEL = 20;
 const TOMBOL = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
@@ -9,6 +9,7 @@ export function siapkanGame() {
   let s, antre, timer = null, keadaan, tamatPada = 0; // siap | main | jeda | tamat
   let terbaik = +simpan.get('anaconda-terbaik', 0) || 0;
   q('best').textContent = terbaik;
+  let otomatis = false, dibantu = false; // mode rahasia; skor bantuan tidak dicatat
 
   function gambar() {
     const warna = getComputedStyle(document.documentElement);
@@ -34,6 +35,7 @@ export function siapkanGame() {
   function reset() {
     s = awal();
     antre = [];
+    dibantu = otomatis;
     keadaan = 'siap';
     q('score').textContent = 0;
     keterangan('Mulai', 'Tekan panah atau geser papan untuk mulai.');
@@ -56,9 +58,9 @@ export function siapkanGame() {
   const jeda = () => berhenti('jeda', 'Lanjut', 'Dijeda. Ketuk papan atau panah untuk lanjut.', 'Jeda');
 
   function maju() {
-    s = langkah(s, antre.shift() || s.arah);
+    s = langkah(s, otomatis ? arahOtomatis(s) : antre.shift() || s.arah);
     q('score').textContent = s.skor;
-    if (s.skor > terbaik) {
+    if (!dibantu && s.skor > terbaik) {
       terbaik = s.skor;
       q('best').textContent = terbaik;
       simpan.set('anaconda-terbaik', terbaik);
@@ -88,6 +90,19 @@ export function siapkanGame() {
   }
 
   q('play').addEventListener('click', saklar);
+
+  // ketuk tulisan "Terbaik" 5 kali berturut-turut untuk menyalakan atau mematikan
+  let ketukan = 0, terakhir = 0;
+  q('best').parentElement.addEventListener('click', () => {
+    ketukan = Date.now() - terakhir < 600 ? ketukan + 1 : 1;
+    terakhir = Date.now();
+    if (ketukan < 5) return;
+    ketukan = 0;
+    otomatis = !otomatis;
+    if (otomatis) dibantu = true;
+    antre = [];
+    q('hint').textContent = otomatis ? 'Mode rahasia aktif. Tekan Mulai.' : 'Mode rahasia mati.';
+  });
   document.querySelectorAll('[data-d]').forEach(b => {
     const tekan = () => belok(...b.dataset.d.split(',').map(Number));
     b.addEventListener('pointerdown', tekan);
