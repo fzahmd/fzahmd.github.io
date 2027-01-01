@@ -24,13 +24,8 @@
 </head>
 <body>
 <main id="utama">
-<div class="judul-halaman"><h1>Santai dulu</h1><p>Istirahat sebentar.</p></div><div class="santai">
-<section class="panel"><svg id="sky" viewBox="0 0 320 150" role="img" aria-label="Langit dengan matahari yang bisa digeser">
-        <g id="stars" fill="#fff"><path d="M28 23h4v4h-4zM88 48h4v4h-4zM158 16h4v4h-4zM228 40h4v4h-4zM288 20h4v4h-4z"/></g>
-    <path d="M20 130Q160 -70 300 130" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/>
-    <g id="orb"><path id="ball" d="M-10-18h20v4h4v4h4v20h-4v4h-4v4h-20v-4h-4v-4h-4v-20h4v-4h4z" stroke="#111" stroke-width="3"/><path fill="#111" d="M-8-6h4v4h-4zM4-6h4v4h-4zM-8 4h4v4h8v-4h4v4h-4v4h-8v-4h-4z"/></g>
-    <path id="bukit" d="M0 150V125H40V112H88V125H136V138H184V118H232V104H272V118H320V150Z" stroke="#111" stroke-width="3"/>
-  </svg><p class="sapaan" id="greet"></p><label for="hour">Coba tema jam lain (geser matahari atau penggeser)</label><input id="hour" type="range" min="0" max="23.75" step="0.25"><div class="baris"><button type="button" id="live">Ikuti waktu asli</button></div></section>
+<div class="judul-halaman"><h1>Sanctuary</h1><p>Istirahat sebentar.</p></div><div class="santai">
+<section class="panel"><canvas id="sky" role="img" aria-label="Pemandangan langit sesuai waktu salat, geser untuk ganti jam"></canvas><p class="sapaan" id="greet"></p><label for="hour">Coba tema jam lain (geser gambar atau penggeser)</label><input id="hour" type="range" min="0" max="23.75" step="0.25"><div class="baris"><button type="button" id="live">Ikuti waktu asli</button></div></section>
 <section class="panel"><h2>Jam</h2><svg id="clock" viewBox="-60 -60 120 120" role="button" tabindex="0" aria-label="Jam analog, ketuk untuk ganti format">
     <rect x="-56" y="-56" width="112" height="112" fill="none" stroke="currentColor" stroke-width="5"/><g id="ticks" stroke="currentColor" stroke-width="3"></g>
     <path id="h" d="M0 0V-28" stroke="currentColor" stroke-width="6" stroke-linecap="square"/>
@@ -38,7 +33,7 @@
     <path id="s" d="M0 8V-46" stroke="var(--bahaya)" stroke-width="2"/>
   </svg><div id="digital"></div><small>Ketuk jam untuk ganti format 12/24</small></section>
 <section class="panel kalender"><h2>Kalender</h2><div class="baris"><button type="button" id="prev" aria-label="Bulan sebelumnya" data-ikon="kiri"></button><b id="month"></b><button type="button" id="next" aria-label="Bulan berikutnya" data-ikon="kanan"></button></div><div class="gulir"><div id="cal"></div></div><p id="picked"></p></section>
-<section class="panel" id="arena"><h2>Anaconda</h2><div class="baris"><span>Skor <b id="score">0</b></span><span>Terbaik <b id="best">0</b></span></div><canvas id="game" width="320" height="320" tabindex="0" aria-label="Papan permainan ular. Geser untuk belok, ketuk untuk jeda"></canvas><p id="hint" role="status"></p><div class="pad"><button type="button" class="u" data-d="0,-1" aria-label="Atas" data-ikon="atas"></button><button type="button" class="l" data-d="-1,0" aria-label="Kiri" data-ikon="kiri"></button><button type="button" class="utama" id="play">Mulai</button><button type="button" class="r" data-d="1,0" aria-label="Kanan" data-ikon="kanan"></button><button type="button" class="d" data-d="0,1" aria-label="Bawah" data-ikon="bawah"></button></div></section>
+<section class="panel" id="arena"><h2>Skill pas-pasan? Skip aja.</h2><div class="baris"><span>Skor <b id="score">0</b></span><span>Terbaik <b id="best">0</b></span></div><canvas id="game" width="320" height="320" tabindex="0" aria-label="Papan permainan ular. Geser untuk belok, ketuk untuk jeda"></canvas><p id="hint" role="status"></p><div class="pad"><button type="button" class="u" data-d="0,-1" aria-label="Atas" data-ikon="atas"></button><button type="button" class="l" data-d="-1,0" aria-label="Kiri" data-ikon="kiri"></button><button type="button" class="utama" id="play">Mulai</button><button type="button" class="r" data-d="1,0" aria-label="Kanan" data-ikon="kanan"></button><button type="button" class="d" data-d="0,1" aria-label="Bawah" data-ikon="bawah"></button></div></section>
 </div>
 </main>
 <noscript><p class="info">Aktifkan JavaScript untuk melihat isi situs.</p></noscript>
