@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="robots" content="noindex">
+<title>Halaman tidak ditemukan | Mihonk</title>
+<script>
+try { const s = JSON.parse(localStorage.getItem('tema')); if (s && Date.now() < s.sampai) document.documentElement.dataset.t = s.t; } catch { /* penyimpanan diblokir */ }
+</script>
+<style>
+:root{--bg:#fff6cf;--card:#fff;--ink:#111;--line:#111;--aksen:#ffd000;--bukit:#3fa968;--surya:#ffd000;color-scheme:light}
+[data-t="subuh"]{--bg:#c3c7cb;--card:#fff;--ink:#111;--line:#111;--aksen:#ffd000;--bukit:#868a8e;--surya:#ffd000}
+[data-t="asar"]{--bg:#ece5d3;--card:#ece5d3;--ink:#2f3a55;--line:#2f3a55;--aksen:#8fabc4;--bukit:#2f3a55;--surya:#8fabc4}
+[data-t="magrib"]{--bg:#211a1c;--card:#211a1c;--ink:#f7efeb;--line:#8d7773;--aksen:#ff956e;--bukit:#3a2326;--surya:#ff956e;color-scheme:dark}
+[data-t="isya"]{--bg:#0f1115;--card:#191c23;--ink:#eef0f5;--line:#6b7385;--aksen:#5ed6ab;--bukit:#232a36;--surya:#f1f0d8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,sans-serif}
+main{width:min(460px,100%);background:var(--card);border:3px solid var(--line);padding:16px;text-align:center}
+svg{display:block;width:100%;border:3px solid var(--line);background:var(--bg);shape-rendering:crispEdges}
+h1{font:700 24px/1.2 ui-monospace,monospace;margin:16px 0 8px}
+p{margin:0 0 16px}
+nav{display:grid;gap:12px}
+a{display:flex;justify-content:center;align-items:center;min-height:48px;border:3px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+a:first-child{background:var(--aksen);color:#111}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 320 170" role="img" aria-label="Matahari piksel di balik bukit dengan angka 404">
+    <path d="M140 60h40v8h8v8h8v40h-8v8h-8v8h-40v-8h-8v-8h-8V76h8v-8h8z" fill="var(--surya)"/>
+    <path fill="#111" d="M144 84h8v8h-8zM168 84h8v8h-8zM156 100h8v8h-8z"/>
+    <text x="160" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="32" font-weight="700" fill="var(--ink)">404</text>
+    <path d="M0 170V128H48V112H96V128H144V144H192V120H240V104H280V120H320V170Z" fill="var(--bukit)"/>
+  </svg>
+  <h1>Halaman ini tidak ketemu</h1>
+  <p>Alamatnya mungkin salah ketik, atau isinya sudah dipindahkan.</p>
+  <nav>
+    <a href="/">Kembali ke beranda</a>
+    <a href="/kontak.html">Ajak ngobrol</a>
+  </nav>
+</main>
+<script>
+// di GitHub Pages situs berada di dalam folder nama repo
+// konten yang terbit setelah build terakhir belum punya halaman pratinjau, jadi diarahkan dari sini
+const bagikan = location.pathname.match(/\/b\/(proyek|galeri|video|artikel|toko)\/([\w-]+)\.html$/);
+// diisi saat build, karena dari alamat saja folder repo tidak bisa dibedakan dari nama halaman
+const AKAR = null;
+const dasar = bagikan ? location.pathname.slice(0, bagikan.index + 1)
+  : AKAR ? AKAR
+  : location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/';
+if (bagikan) {
+  const halaman = { artikel: 'blog', toko: 'toko' }[bagikan[1]] || 'karya';
+  location.replace(dasar + halaman + '.html#' + bagikan[1] + '/' + bagikan[2]);
+}
+document.querySelectorAll('nav a').forEach(a => a.setAttribute('href', dasar + a.getAttribute('href').slice(1)));
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "mihonk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tes/*.test.js",
+    "build": "node skrip/bangun.mjs"
+  }
+}

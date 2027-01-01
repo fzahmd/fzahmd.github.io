@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kontak | Mihonk</title>
+<meta name="description" content="Ajukan proyek atau sekadar menyapa.">
+<meta property="og:title" content="Kontak | Mihonk">
+<meta property="og:description" content="Ajukan proyek atau sekadar menyapa.">
+<meta property="og:image" content="https://wsrv.nl/?url=cdn.jsdelivr.net/gh/Mihonk/Logo@master/mihonk1.svg&w=1200&h=630&fit=contain&cbg=white&output=png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<script src="assets/js/tema-awal.js"></script>
+<link rel="icon" href="assets/images/ikon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Instrument+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap">
+<link rel="stylesheet" href="assets/css/dasar.css">
+<link rel="stylesheet" href="assets/css/komponen.css">
+<link rel="stylesheet" href="assets/css/halaman.css">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script type="module" src="assets/js/halaman/kontak.js"></script>
+</head>
+<body>
+<main id="utama">
+<div class="judul-halaman"><h1>Kontak</h1><p>Ajukan sesuatu atau sekadar menyapa.</p></div><div class="dua-kolom">
+<section class="panel"><h2>Kirim pesan</h2>
+  <label for="a-nama">Nama</label><input id="a-nama" autocomplete="name" maxlength="80">
+  <label for="a-jenis">Jenis pesan</label><select id="a-jenis"><option>Pesan website</option><option>Kolaborasi</option><option>Pertanyaan</option><option>Lainnya</option></select>
+  <label for="a-kontak">Nomor WhatsApp atau email</label><input id="a-kontak" maxlength="80">
+  <label for="a-isi">Pesan</label><textarea id="a-isi" rows="5" maxlength="2000"></textarea><input id="jebakan" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="baris"><button type="button" id="kirim-kotak" class="utama" hidden>Kirim pesan</button><button type="button" id="kirim-wa">Lewat WhatsApp</button><button type="button" id="kirim-email">Lewat email</button></div>
+  <p id="a-status" role="status"></p>
+</section>
+<section class="panel"><h2>Buku tamu</h2><div id="komentar-halaman"></div></section></div>
+</main>
+<noscript><p class="info">Aktifkan JavaScript untuk melihat isi situs.</p></noscript>
+</body>
+</html>

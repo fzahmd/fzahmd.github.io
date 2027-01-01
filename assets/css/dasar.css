@@ -1,0 +1,28 @@
+:root{
+  --bg:#fff6cf;--kartu:#fff;--teks:#111;--redup:#474747;--aksen:#ffd000;--di-aksen:#111;--garis:#111;--bayang:#111;--bahaya:#a8180c;
+  --langit:#9bdcff;--bukit:#3fa968;--surya:#ffd000;--surya-x:50%;--surya-y:12px;--bintang:0;
+  --judul:"Space Grotesk",system-ui,sans-serif;--isi:"Space Grotesk",system-ui,sans-serif;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;
+  color-scheme:light;
+}
+[data-t="subuh"]{--bg:#c3c7cb;--kartu:#fff;--teks:#111;--redup:#333;--aksen:#00007b;--di-aksen:#fff;--garis:#111;--bayang:#555;--bahaya:#8f0000;--langit:#c3c7cb;--bukit:#868a8e;--surya:#ffd000;--judul:"Arimo",Arial,sans-serif;--isi:"Arimo",Arial,sans-serif}
+[data-t="asar"]{--bg:#ece5d3;--kartu:#ece5d3;--teks:#2f3a55;--redup:#3d4968;--aksen:#2f3a55;--di-aksen:#ece5d3;--garis:#2f3a55;--bayang:#2f3a55;--bahaya:#8b1e14;--langit:#ece5d3;--bukit:#2f3a55;--surya:#2f3a55;--surya-x:72%;--surya-y:20px;--judul:"VT323",ui-monospace,monospace;--isi:"VT323",ui-monospace,monospace}
+[data-t="magrib"]{--bg:#211a1c;--kartu:#211a1c;--teks:#f7efeb;--redup:#c9b8b2;--aksen:#ff956e;--garis:#8d7773;--bayang:#000;--bahaya:#ffc4bb;--langit:#a83a32;--bukit:#3a2326;--surya:#ff956e;--judul:"Instrument Sans",system-ui,sans-serif;--isi:"Instrument Sans",system-ui,sans-serif;color-scheme:dark}
+[data-t="isya"]{--bg:#0f1115;--kartu:#191c23;--teks:#eef0f5;--redup:#aab1c0;--aksen:#5ed6ab;--di-aksen:#06140f;--garis:#6b7385;--tipis:#2b303b;--bayang:#000;--bahaya:#ffb4ab;--langit:#1a2038;--bukit:#232a36;--surya:#f1f0d8;--surya-x:68%;--surya-y:10px;--bintang:1;--judul:"Plus Jakarta Sans",system-ui,sans-serif;--isi:"Plus Jakarta Sans",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--teks);font:400 16px/1.6 var(--isi);overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--judul);font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:clamp(22px,4vw,26px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+mark{background:var(--aksen);color:var(--di-aksen);padding:0 2px}
+:focus-visible{outline:3px solid var(--teks);outline-offset:3px}
+.piksel{width:24px;height:24px;flex:none;fill:currentColor;shape-rendering:crispEdges}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
