@@ -4,6 +4,7 @@ import { waktu } from '../inti/kerangka.js';
 import { cobaTema, sekarang as periodeKini } from '../inti/tema.js';
 import { URUTAN } from '../inti/salat.js';
 import { lokasi } from '../inti/lokasi.js';
+import { pasangAdegan } from './adegan.js';
 
 const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 let langsung = true;
@@ -24,12 +25,8 @@ function temaPadaJam(h) {
 }
 
 function gambar(h) {
-  const t = waktu(h), malam = t === 'malam';
-  // posisi 0..1 di lintasan: siang 05-18, malam 18-05
-  const u = Math.min(1, Math.max(0, malam ? ((h - 18 + 24) % 24) / 11 : (h - 5) / 13));
-  const y = (1 - u) ** 2 * 130 + 2 * (1 - u) * u * -70 + u * u * 130;
+  const t = waktu(h);
   cobaTema(langsung ? null : temaPadaJam(h));
-  q('orb').setAttribute('transform', `translate(${20 + 280 * u} ${y})`);
   q('hour').value = h;
   const teks = sapaan(t);
   if (q('greet').textContent !== teks) q('greet').textContent = teks;
@@ -47,8 +44,7 @@ export function siapkanLangit() {
   const sky = q('sky');
   const geser = e => {
     const r = sky.getBoundingClientRect();
-    const u = Math.min(1, Math.max(0, ((e.clientX - r.left) / r.width * 320 - 20) / 280));
-    const h = waktu(+q('hour').value) === 'malam' ? (18 + u * 10.75) % 24 : 5 + u * 12.75;
+    const h = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * 23.75;
     ikuti(false, Math.round(h * 4) / 4 % 24);
   };
   sky.addEventListener('pointerdown', e => { sky.setPointerCapture(e.pointerId); geser(e); });
@@ -56,5 +52,6 @@ export function siapkanLangit() {
   q('hour').addEventListener('input', e => ikuti(false, +e.target.value));
   q('live').addEventListener('click', () => ikuti(true));
   ikuti(true);
+  pasangAdegan(sky);
   setInterval(() => { if (langsung) gambar(sekarang()); }, 30000);
 }
