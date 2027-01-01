@@ -8,7 +8,7 @@ export const TURNSTILE_SITEKEY = '';
 export const SITUS = { github: 'Mihonk', whatsapp: '', email: '', sembunyikan: '' };
 
 export const PENULIS = {
-  nama: 'Mihonk',
+  nama: 'Faiz Ahmad',
   foto: 'https://github.com/Mihonk.png?size=160',
-  bio: 'Web kucing yang diurus babu-nya 😼.'
+  bio: 'Entitas Bandung Barat yang jam tidurnya ikut zona waktu Eropa demi bola, lalu siangnya berfilsafat dengan kucing. Jago memperbaiki bug kodingan, tapi gagal memperbaiki alur hidup sendiri.'
 };
