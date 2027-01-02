@@ -31,6 +31,13 @@ async function baca(a) {
     }
     if (!artikel.isConnected) return;
     artikel.innerHTML = markdown(md);
+    // hash halaman dipakai untuk rute artikel, jadi loncatan catatan kaki digulir manual
+    artikel.addEventListener('click', e => {
+      const ke = e.target.closest('[data-ke]');
+      if (!ke) return;
+      e.preventDefault();
+      artikel.querySelector('#' + ke.dataset.ke)?.scrollIntoView({ block: 'center' });
+    });
     const sub = [...artikel.querySelectorAll('h2')];
     if (sub.length > 1) artikel.prepend(el('details', { className: 'lipatan' }, el('summary', { textContent: 'Daftar isi' }),
       ...sub.map(h => el('p', {}, tombol(h.textContent, () => h.scrollIntoView())))));
