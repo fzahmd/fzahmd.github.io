@@ -73,3 +73,7 @@ main{max-width:1112px;margin:auto;padding:var(--s3) var(--s2);display:flex;flex-
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,88px));grid-template-rows:repeat(3,56px);grid-template-areas:". u ." "l p r" ". d .";gap:8px;justify-content:center;user-select:none;-webkit-touch-callout:none}
 .pad .u{grid-area:u}.pad .l{grid-area:l}.pad .r{grid-area:r}.pad .d{grid-area:d}.pad #play{grid-area:p}
 .statistik:empty,.tanpa-isi{display:none!important}
+
+.artikel{overflow-wrap:anywhere}
+.artikel cite{display:block;margin-top:8px;font-size:.9em}
+.artikel sup a{display:inline-block;padding:0 4px}
